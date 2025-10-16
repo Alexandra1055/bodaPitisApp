@@ -1,0 +1,488 @@
+@font-face {
+  font-family: 'OohBaby';
+  src: url(./Oooh_Baby/OoohBaby-Regular.ttf);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ========= Reset / base ========= */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+  font-family: OohBaby, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* ====== Lienzo principal ====== */
+.app-background {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ====== Contenedor Home ====== */
+.home-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ====== Cabecera con foto ====== */
+.home-header {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+
+.header-image {
+  width: 100%;
+  height: 75%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.05) saturate(1.05) sepia(0.5);
+  opacity: 0.85;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 50% 100%, 0% 75%);
+  box-shadow: inset 0px 0px 10px 0 rgba(20, 20, 20, 0.952);
+}
+
+.home-header::after {
+  content: "";
+  position: absolute;
+  background: var(--color-fondo);
+}
+
+/* ====== Bloque logotipo / textos ====== */
+.home-logo img,
+.home-logo-album img {
+  display: block;
+  margin-inline: auto;
+  text-align: center;
+  max-width: 45%;
+  height: auto;
+}
+
+
+.home-snitch img {
+  display: block;
+  margin-inline: auto;
+  max-width: 30%;
+  margin-bottom: 3px;
+}
+
+/* ====== Opciones ====== */
+.home-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: auto;
+  gap: 30px;
+  justify-items: center;
+  align-items: center;
+  margin: 20px auto 20px;
+  padding: 0 6px;
+}
+
+.option1,
+.option2,
+.option3 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--color-texto);
+}
+
+.option1 {
+  width: 150px;
+  height: 150px;
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.option2,
+.option3 {
+  width: 100px;
+  height: 100px;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* Barra superior fija */
+.contenido-estatico {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(6px, env(safe-area-inset-top)) 8px 6px;
+  background: var(--color-fondo);
+  height: var(--topbar-h);
+}
+
+.volver-home {
+  position: absolute;
+  left: 8px;
+  top: calc(env(safe-area-inset-top) + 6px);
+}
+
+.icono-btn-volver {
+  margin: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.home-logo-album {
+  margin: 0;
+}
+
+.home-logo-album img {
+  display: block;
+  margin: 0 auto;
+  max-height: calc(var(--topbar-h) - 14px);
+  height: auto;
+  width: auto;
+}
+
+
+/* ====== BARRA INFERIOR FIJA (ÁLBUM) ====== */
+.album-menu {
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 90;
+  display: flex;
+  gap: 16px;
+  background: hsla(32, 19%, 68%, 0.67);
+  backdrop-filter: blur(5px);
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  padding: 10px 24px;
+  text-align: center;
+  color: var(--color-texto);
+}
+
+.album-menu>div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.album-menu p {
+  margin: 4px 0 0;
+  -webkit-text-fill-color: #f9f3ee;
+  text-shadow: 0 4px 4px #171614;
+}
+
+.album-menu img {
+  width: 60px;
+  height: 60px;
+}
+
+/* Etiquetas */
+.option1 p,
+.option2 p,
+.option3 p,
+.album-menu p {
+  margin-top: 6px;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--color-texto);
+}
+
+/* ====== Logo pie ====== */
+.logoJaumyAle img {
+  display: block;
+  margin-inline: auto;
+  max-width: 40%;
+  margin-bottom: 3px;
+}
+
+/* ====== Galería (ÁLBUM) ====== */
+.album-gallery {
+  column-count: 2;
+  column-gap: 12px;
+  padding: 12px;
+  width: 100%;
+  max-width: 600px;
+  margin: calc(var(--topbar-h) + 8px) auto calc(var(--bottombar-h) + 20px);
+}
+
+.album-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 0 12px;
+  box-shadow: 0 4px 1px rgba(0, 0, 0, 0.18);
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  -moz-column-break-inside: avoid;
+  object-fit: cover;
+  border-radius: 8px;
+  position: relative;
+  touch-action: manipulation;
+}
+
+/* ===== Selección múltiple ===== */
+.album-img {
+  position: relative;
+  touch-action: manipulation;
+}
+
+body.selecting {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.album-img.is-selected {
+  outline: 3px solid #ffb65c;
+  filter: brightness(0.9);
+  filter: sepia(0.35);
+}
+
+.album-img.is-selected::after {
+  content: "✓";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 999px;
+  font-size: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.selection-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: rgba(88, 73, 62, 0.644);
+  backdrop-filter: blur(3px);
+  color: #f9f3ee;
+  z-index: 2000;
+}
+
+body.selecting .selection-bar {
+  display: flex;
+}
+
+.selection-bar__delete {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #f4d2ad;
+  background: transparent;
+  color: #f4d2ad;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.selection-bar__count {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+body.selecting .album-img {
+  -webkit-touch-callout: none;
+}
+
+/* Camara */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  z-index: 3000;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+}
+
+.modal__dialog {
+  position: relative;
+  margin: 12vh auto 0;
+  max-width: 420px;
+  background: var(--color-fondo, #fff);
+  color: var(--color-texto, #222);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.modal__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.modal__text {
+  margin: 0 0 14px;
+  font-size: 16px;
+  opacity: .9;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn--secondary {
+  background: #e0d6cb;
+  color: #79491f;
+}
+
+.btn--primary {
+  background: #ffb65c;
+  color: #fff;
+}
+
+.modal__status {
+  margin-top: 10px;
+  font-size: 14px;
+  opacity: .9;
+}
+
+.icono-btn-opt {
+  width: 50px;
+  height: 50px;
+}
+
+#choice-modal .modal__actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+#choice-modal .modal__actions .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/*CARRUSEL*/
+:root {
+  --topbar-h: 200px;
+  --bottombar-h: 200px;
+}
+
+/* Header AYUDA:*/
+.ayuda-header {
+  padding-top: max(6px, env(safe-area-inset-top));
+  z-index: 120;
+}
+.ayuda-header .home-logo-album img {
+  max-height: calc(var(--topbar-h) - 6px);
+  height: auto;
+  width: auto;
+}
+
+/* Footer AYUDA:*/
+.ayuda-footer {
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 120;
+}
+.ayuda-footer .logoJaumyAle img {
+  max-height: calc(var(--bottombar-h) - 16px);
+  height: auto;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== CARRUSEL (cards centradas con swipe + botones) ===== */
+.carrusel {
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  padding: 8px 0 28px;
+  min-height: 340px;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.card-container {
+  width: clamp(240px, 80vw, 360px);
+  min-height: 300px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 20px;
+  border-radius: 20px;
+  transition: transform .45s ease, filter .3s ease, opacity .3s ease;
+}
+
+.carrusel.is-dragging .card-container {
+  transition: none;
+}
+
+/* Botones */
+#prev, #next{
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.05);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 50;
+  backdrop-filter: blur(3px);
+}
+#prev { left: 10px; }
+#next { right: 10px; }
+
+#prev:active, #next:active {
+  transform: translateY(-50%) scale(0.98);
+}
+ 
